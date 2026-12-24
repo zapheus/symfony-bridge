@@ -1,5 +1,10 @@
+.gemini
+.php-cs-fixer.cache
+.phpunit.result.cache
+AGENTS.md
 build
 composer.lock
 docs
+GEMINI.md
 tests/Fixture/Symfony
 vendor
