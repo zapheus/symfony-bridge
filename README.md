@@ -2,9 +2,8 @@
 
 [![Latest Version on Packagist][ico-version]][link-packagist]
 [![Software License][ico-license]][link-license]
-[![Build Status][ico-travis]][link-travis]
-[![Coverage Status][ico-scrutinizer]][link-scrutinizer]
-[![Quality Score][ico-code-quality]][link-code-quality]
+[![Build Status][ico-build]][link-build]
+[![Coverage Status][ico-coverage]][link-coverage]
 [![Total Downloads][ico-downloads]][link-downloads]
 
 Converts [Symfony Bundles](https://symfony.com/doc/current/bundles.html) to [Zapheus](https://github.com/zapheus/zapheus) providers.
@@ -17,7 +16,7 @@ Install `Symfony Bridge` via [Composer](https://getcomposer.org/):
 $ composer require zapheus/symfony-bridge
 ```
 
-## Basic Usage
+## Basic usage
 
 ``` php
 use Acme\Bundles\AcmeAuthBundle;
@@ -36,34 +35,26 @@ $symfony = $container->get(BridgeProvider::CONTAINER);
 
 ## Changelog
 
-Please see [CHANGELOG][link-changelog] for more information what has changed recently.
+Please see [CHANGELOG][link-changelog] for more recent changes and latest updates.
 
-## Testing
+## Contributing
 
-``` bash
-$ composer test
-```
-
-## Credits
-
-- [All contributors][link-contributors]
+See [CONTRIBUTING][link-contributing] on how to contribute to the project.
 
 ## License
 
 The MIT License (MIT). Please see [LICENSE][link-license] for more information.
 
-[ico-code-quality]: https://img.shields.io/scrutinizer/g/zapheus/symfony-bridge.svg?style=flat-square
+[ico-build]: https://img.shields.io/github/actions/workflow/status/zapheus/symfony-bridge/build.yml?style=flat-square
+[ico-coverage]: https://img.shields.io/codecov/c/github/zapheus/symfony-bridge?style=flat-square
 [ico-downloads]: https://img.shields.io/packagist/dt/zapheus/symfony-bridge.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
-[ico-scrutinizer]: https://img.shields.io/scrutinizer/coverage/g/zapheus/symfony-bridge.svg?style=flat-square
-[ico-travis]: https://img.shields.io/travis/zapheus/symfony-bridge/master.svg?style=flat-square
 [ico-version]: https://img.shields.io/packagist/v/zapheus/symfony-bridge.svg?style=flat-square
 
+[link-build]: https://github.com/zapheus/symfony-bridge/actions
 [link-changelog]: https://github.com/zapheus/symfony-bridge/blob/master/CHANGELOG.md
-[link-code-quality]: https://scrutinizer-ci.com/g/zapheus/symfony-bridge
-[link-contributors]: https://github.com/zapheus/symfony-bridge/contributors
+[link-contributing]: https://github.com/zapheus/symfony-bridge/blob/master/CONTRIBUTING.md
+[link-coverage]: https://app.codecov.io/gh/zapheus/symfony-bridge
 [link-downloads]: https://packagist.org/packages/zapheus/symfony-bridge
 [link-license]: https://github.com/zapheus/symfony-bridge/blob/master/LICENSE.md
 [link-packagist]: https://packagist.org/packages/zapheus/symfony-bridge
-[link-scrutinizer]: https://scrutinizer-ci.com/g/zapheus/symfony-bridge/code-structure
-[link-travis]: https://travis-ci.org/zapheus/symfony-bridge
