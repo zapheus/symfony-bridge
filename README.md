@@ -25,13 +25,13 @@ use Zapheus\Bridge\Symfony\BridgeProvider;
 use Zapheus\Container\Container;
 use Zapheus\Provider\Config;
 
-// Add the bundles to the bridge -------
+// Add the bundles to the bridge ------
 $items = array(new AcmeRoleBundle);
 
 $items[] = new AcmeAuthBundle;
 
 $provider = new BridgeProvider($items);
-// -------------------------------------
+// ------------------------------------
 
 // Initialize the config and container ----
 $config = new Config;
