@@ -41,7 +41,6 @@ class BridgeProvider implements Provider
         /** @var \Zapheus\Contract\Provider\Config */
         $config = $container->get(self::CONFIG);
 
-        /** @var \Symfony\Component\HttpKernel\Kernel */
         $kernel = new ZapheusKernel($this->items, $config);
 
         $kernel->boot();

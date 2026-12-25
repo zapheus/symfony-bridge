@@ -12,3 +12,5 @@ parameters:
       - tests/Fixture/Bundles/V1
       - tests/Fixture/Bundles/V2
       - tests/Fixture/Symfony
+  ignoreErrors:
+    - '#^Call to function method_exists\(\) with ReflectionParameter and ''hasType'' will always evaluate to true\.$#'

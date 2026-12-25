@@ -18,7 +18,15 @@ class Version
     {
         $class = 'Symfony\Component\HttpKernel\Kernel';
 
-        return ! method_exists($class, 'getRootDir');
+        $method = new \ReflectionMethod($class, '__construct');
+
+        $params = $method->getParameters();
+
+        $param = $params[0];
+
+        $exists = method_exists($param, 'hasType');
+
+        return $exists && $param->hasType();
     }
 
     /**
