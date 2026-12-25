@@ -1,5 +1,14 @@
 parameters:
+  bootstrapFiles:
+    - src/Aliases.php
   level: 10
   paths:
     - src
     - tests
+  excludePaths:
+    analyse:
+      - src/V1
+      - src/V2
+      - tests/Fixture/Bundles/V1
+      - tests/Fixture/Bundles/V2
+      - tests/Fixture/Symfony

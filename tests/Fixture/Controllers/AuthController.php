@@ -3,15 +3,14 @@
 namespace Zapheus\Bridge\Symfony\Fixture\Controllers;
 
 /**
- * Auth Controller
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
 class AuthController
 {
     /**
-     * @var \Zapheus\Bridge\Symfony\Fixture\Controllers\RoleController $role
+     * @var \Zapheus\Bridge\Symfony\Fixture\Controllers\RoleController
      */
     protected $role;
 
