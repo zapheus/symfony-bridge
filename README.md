@@ -23,14 +23,27 @@ use Acme\Bundles\AcmeAuthBundle;
 use Acme\Bundles\AcmeRoleBundle;
 use Zapheus\Bridge\Symfony\BridgeProvider;
 use Zapheus\Container\Container;
+use Zapheus\Provider\Config;
 
-$bundles = array(new AcmeRoleBundle, new AcmeAuthBundle);
+// Add the bundles to the bridge -------
+$items = array(new AcmeRoleBundle);
 
-$provider = new Provider((array) $bundles);
+$items[] = new AcmeAuthBundle;
 
-$container = $provider->register(new Container);
+$provider = new BridgeProvider($items);
+// -------------------------------------
 
-$symfony = $container->get(BridgeProvider::CONTAINER);
+// Initialize the config and container ----
+$config = new Config;
+
+$app = new Container;
+
+$app->set(BridgeProvider::CONFIG, $config);
+
+$app = $provider->register($app);
+// ----------------------------------------
+
+$symfony = $app->get(BridgeProvider::CONTAINER);
 ```
 
 ## Changelog

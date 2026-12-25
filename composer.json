@@ -20,7 +20,7 @@
     "symfony/console": "*",
     "symfony/dependency-injection": "*",
     "symfony/http-kernel": "*",
-    "zapheus/zapheus": "~0.1"
+    "zapheus/zapheus": "dev-master"
   },
   "require-dev":
   {

@@ -2,50 +2,54 @@
 
 namespace Zapheus\Bridge\Symfony;
 
-use Zapheus\Container\WritableInterface;
-use Zapheus\Provider\ProviderInterface;
+use Zapheus\Contract\Container\Writable;
+use Zapheus\Contract\Provider\Provider;
 
 /**
- * Bridge Provider
- *
  * @package Zapheus
- * @author  Rougin Gutib <rougingutib@gmail.com>
+ *
+ * @author Rougin Gutib <rougingutib@gmail.com>
  */
-class BridgeProvider implements ProviderInterface
+class BridgeProvider implements Provider
 {
     const CONTAINER = 'Symfony\Component\DependencyInjection\Container';
 
     /**
      * @var \Symfony\Component\HttpKernel\Bundle\BundleInterface[]
      */
-    protected $bundles;
+    protected $items;
 
     /**
      * Initializes the provider instance.
      *
-     * @param \Symfony\Component\HttpKernel\Bundle\BundleInterface[] $bundles
+     * @param \Symfony\Component\HttpKernel\Bundle\BundleInterface[] $items
      */
-    public function __construct(array $bundles)
+    public function __construct(array $items)
     {
-        $this->bundles = $bundles;
+        $this->items = $items;
     }
 
     /**
      * Registers the bindings in the container.
      *
-     * @param  \Zapheus\Container\WritableInterface $container
-     * @return \Zapheus\Container\ContainerInterface
+     * @param \Zapheus\Contract\Container\Writable $container
+     *
+     * @return \Zapheus\Contract\Container\Writable
      */
-    public function register(WritableInterface $container)
+    public function register(Writable $container)
     {
-        $configuration = $container->get(ProviderInterface::CONFIG);
+        /** @var \Zapheus\Contract\Provider\Config */
+        $config = $container->get(self::CONFIG);
 
-        $kernel = new ZapheusKernel($this->bundles, $configuration);
+        /** @var \Symfony\Component\HttpKernel\Kernel */
+        $kernel = new ZapheusKernel($this->items, $config);
 
         $kernel->boot();
 
         $result = $kernel->getContainer();
 
-        return $container->set(self::CONTAINER, $result);
+        $container->set(self::CONTAINER, $result);
+
+        return $container;
     }
 }
