@@ -44,6 +44,31 @@ class BridgeProviderTest extends Testcase
     }
 
     /**
+     * @return void
+     */
+    public function test_passed_if_default_parameters_are_used()
+    {
+        $config = new Config;
+
+        $config->set('symfony.kernel.root_dir', __DIR__ . '/Fixture/Symfony');
+
+        $container = new Container;
+
+        $container->set(BridgeProvider::CONFIG, $config);
+
+        $container = $this->self->register($container);
+
+        /** @var \Symfony\Component\DependencyInjection\ContainerInterface */
+        $container = $container->get(BridgeProvider::CONTAINER);
+
+        $expect = self::AUTH_CONTROLLER;
+
+        $actual = $container->get('auth');
+
+        $this->assertInstanceOf($expect, $actual);
+    }
+
+    /**
      * Deletes the directory recursively.
      *
      * @param string $target
