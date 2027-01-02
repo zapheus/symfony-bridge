@@ -1,8 +1,8 @@
 {
   "name": "zapheus/symfony-bridge",
-  "description": "Symfony Bundle bridge for Zapheus framework.",
-  "keywords": ["bridge", "bundle", "symfony", "zapheus"],
-  "homepage": "https://zapheus.github.io/symfony-bridge/",
+  "description": "Symfony bridge for Zapheus.",
+  "keywords": ["bridge", "symfony", "zapheus"],
+  "homepage": "https://roug.in/zapheus",
   "license": "MIT",
   "authors":
   [
